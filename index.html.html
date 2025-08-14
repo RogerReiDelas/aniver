@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <button onclick="tocarMusica()">🎵 Tocar música</button>
+
+<audio id="musica" src="musicaharrypotter.mp4"></audio>
+
+<script>
+function tocarMusica() {
+    let audio = document.getElementById("musica");
+    audio.play();
+}
+</script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cake {
+            position: relative;
+            transform: translateY(200px);
+            opacity: 0;
+            animation: cakeRise 2s ease-out 1s forwards;
+        }
+
+        /* Camada inferior (maior) */
+        .cake-layer-1 {
+            width: 250px;
+            height: 80px;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            border-radius: 15px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cake-frosting-1 {
+            width: 270px;
+            height: 20px;
+            background: linear-gradient(45deg, #FFF, #F0F0F0);
+            border-radius: 50px;
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Camada do meio */
+        .cake-layer-2 {
+            width: 200px;
+            height: 70px;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            border-radius: 12px;
+            position: absolute;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cake-frosting-2 {
+            width: 220px;
+            height: 18px;
+            background: linear-gradient(45deg, #FFF, #F0F0F0);
+            border-radius: 50px;
+            position: absolute;
+            top: -9px;
+            left: -10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Camada superior (menor) */
+        .cake-layer-3 {
+            width: 150px;
+            height: 60px;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            border-radius: 10px;
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cake-frosting-3 {
+            width: 170px;
+            height: 16px;
+            background: linear-gradient(45deg, #FFF, #F0F0F0);
+            border-radius: 50px;
+            position: absolute;
+            top: -8px;
+            left: -10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .candle {
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(to bottom, #FFF 0%, #F0F0F0 100%);
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            opacity: 0;
+            animation: candleAppear 1s ease-out 3s forwards;
+        }
+
+        .flame {
+            width: 12px;
+            height: 15px;
+            background: radial-gradient(circle, #FFD700 30%, #FF4500 70%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: flameFlicker 0.5s ease-in-out 4s infinite alternate, flameAppear 0.5s ease-out 4s forwards;
+        }
+
+        .message {
+            margin-top: 80px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #FF69B4;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            animation: messageAppear 0.5s ease-out 5s forwards;
+        }
+
+        .message-2 {
+            margin-top: 20px;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #87CEEB;
+            text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            animation: messageAppear 0.5s ease-out 10s forwards;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #FF69B4;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3s steps(25, end) 5.5s forwards, blink-caret 0.75s step-end 5.5s infinite;
+            width: 0;
+        }
+
+        .typewriter-2 {
+            overflow: hidden;
+            border-right: 3px solid #87CEEB;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing2 4s steps(50, end) 10.5s forwards, blink-caret2 0.75s step-end 10.5s infinite;
+            width: 0;
+        }
+
+        /* Confetes */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #FF69B4;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti.circle {
+            border-radius: 50%;
+        }
+
+        .confetti.square {
+            transform: rotate(45deg);
+        }
+
+        /* Animações */
+        @keyframes cakeRise {
+            0% {
+                transform: translateY(200px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes candleAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        @keyframes flameAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+        }
+
+        @keyframes flameFlicker {
+            0% {
+                transform: translateX(-50%) scale(1) rotate(-2deg);
+            }
+            100% {
+                transform: translateX(-50%) scale(1.1) rotate(2deg);
+            }
+        }
+
+        @keyframes messageAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes typing {
+            0% {
+                width: 0;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        @keyframes typing2 {
+            0% {
+                width: 0;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: #FF69B4;
+            }
+        }
+
+        @keyframes blink-caret2 {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: #87CEEB;
+            }
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .cake-layer-1 {
+                width: 200px;
+                height: 60px;
+            }
+            
+            .cake-frosting-1 {
+                width: 220px;
+                height: 15px;
+                left: -10px;
+            }
+            
+            .cake-layer-2 {
+                width: 160px;
+                height: 55px;
+                top: -55px;
+            }
+            
+            .cake-frosting-2 {
+                width: 180px;
+                height: 14px;
+                left: -10px;
+            }
+            
+            .cake-layer-3 {
+                width: 120px;
+                height: 45px;
+                top: -45px;
+            }
+            
+            .cake-frosting-3 {
+                width: 140px;
+                height: 12px;
+                left: -10px;
+            }
+            
+            .message {
+                font-size: 1.8em;
+            }
+            
+            .message-2 {
+                font-size: 1.4em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cake-layer-1 {
+                width: 160px;
+                height: 50px;
+            }
+            
+            .cake-frosting-1 {
+                width: 180px;
+                height: 12px;
+                left: -10px;
+            }
+            
+            .cake-layer-2 {
+                width: 130px;
+                height: 45px;
+                top: -45px;
+            }
+            
+            .cake-frosting-2 {
+                width: 150px;
+                height: 11px;
+                left: -10px;
+            }
+            
+            .cake-layer-3 {
+                width: 100px;
+                height: 35px;
+                top: -35px;
+            }
+            
+            .cake-frosting-3 {
+                width: 120px;
+                height: 10px;
+                left: -10px;
+            }
+            
+            .message {
+                font-size: 1.4em;
+            }
+            
+            .message-2 {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Música de fundo -->
+    <audio id="backgroundMusic" loop>
+        <source src="musicaharrypotter.mp4" type="audio/mpeg">
+        <source src="musicaharrypotter.wav" type="audio/wav">
+        <source src="musicaharrypotter.ogg" type="audio/ogg">
+    </audio>
+
+    <div class="container">
+        <div class="cake">
+            <div class="cake-layer-1">
+                <div class="cake-frosting-1"></div>
+                <div class="cake-layer-2">
+                    <div class="cake-frosting-2"></div>
+                    <div class="cake-layer-3">
+                        <div class="cake-frosting-3"></div>
+                        <div class="candle">
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="message">
+            <div class="typewriter" id="typewriter"></div>
+        </div>
+        <div class="message-2">
+            <div class="typewriter-2" id="typewriter-2"></div>
+        </div>
+    </div>
+
+    <script>
+        // Variável da música de fundo
+        let backgroundMusic;
+
+        // Inicializar áudio
+        function initAudio() {
+            backgroundMusic = document.getElementById('backgroundMusic');
+            
+            // Configurar volume da música
+            if (backgroundMusic) backgroundMusic.volume = 0.4;
+        }
+
+        // Função para tocar música de fundo
+        function playBackgroundMusic() {
+            if (!backgroundMusic) return;
+            
+            try {
+                backgroundMusic.currentTime = 0;
+                backgroundMusic.play().catch(e => console.log('Erro ao reproduzir música de fundo'));
+            } catch (e) {
+                console.log('Erro ao reproduzir música de fundo');
+            }
+        }
+
+        // Função para criar confetes
+        function createConfetti() {
+            const colors = ['#FF69B4', '#FFD700', '#00CED1', '#FF6347', '#98FB98', '#DDA0DD', '#87CEEB', '#F0E68C'];
+            const shapes = ['circle', 'square'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = `confetti ${shapes[Math.floor(Math.random() * shapes.length)]}`;
+                
+                // Posição aleatória na largura da tela
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                
+                // Cor aleatória
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Duração e delay aleatórios
+                const duration = Math.random() * 3 + 2; // 2-5 segundos
+                const delay = Math.random() * 2; // 0-2 segundos de delay
+                
+                confetti.style.animation = `confettiFall ${duration}s linear ${delay}s forwards`;
+                
+                document.body.appendChild(confetti);
+
+                // Remove o confete após a animação
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+
+        // Função para efeito de máquina de escrever - primeira mensagem
+        function typeWriter() {
+            const text = "Feliz aniversário meu amor!";
+            const typewriterElement = document.getElementById('typewriter');
+            let i = 0;
+
+            function type() {
+                if (i < text.length) {
+                    typewriterElement.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 100);
+                } else {
+                    // Remove o cursor piscante após terminar de digitar
+                    setTimeout(() => {
+                        typewriterElement.style.borderRight = 'none';
+                        // Inicia a segunda mensagem
+                        typeWriter2();
+                    }, 1000);
+                }
+            }
+
+            setTimeout(type, 5500);
+        }
+
+        // Função para efeito de máquina de escrever - segunda mensagem
+        function typeWriter2() {
+            const text = "Você é meu Patronum nesse mundo cheio de Dementadores!";
+            const typewriterElement = document.getElementById('typewriter-2');
+            let i = 0;
+
+            function type() {
+                if (i < text.length) {
+                    typewriterElement.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 80);
+                } else {
+                    // Remove o cursor piscante após terminar de digitar
+                    setTimeout(() => {
+                        typewriterElement.style.borderRight = 'none';
+                    }, 1000);
+                }
+            }
+
+            setTimeout(type, 500);
+        }
+
+        // Inicia as animações quando a página carrega
+        window.addEventListener('load', function() {
+            // Inicializar áudio
+            initAudio();
+            
+            // Inicia os confetes logo no início
+            setTimeout(() => {
+                createConfetti();
+            }, 1000);
+            
+            // Continua criando confetes periodicamente
+            setInterval(createConfetti, 4000);
+            
+            // Inicia o efeito de máquina de escrever
+            typeWriter();
+            
+            // Música de fundo
+            setTimeout(() => {
+                playBackgroundMusic();
+            }, 2000);
+        });
+
+        // Adiciona mais confetes quando clica na tela
+        document.addEventListener('click', function() {
+            createConfetti();
+        });
+
+        // Limpa confetes antigos periodicamente para evitar acúmulo
+        setInterval(() => {
+            const oldConfetti = document.querySelectorAll('.confetti');
+            oldConfetti.forEach(confetti => {
+                const rect = confetti.getBoundingClientRect();
+                if (rect.top > window.innerHeight + 100) {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }
+            });
+        }, 5000);
+
+        // Permitir que o áudio seja reproduzido após interação do usuário
+        document.addEventListener('click', function() {
+            // Tentar reproduzir a música de fundo
+            if (backgroundMusic) {
+                playBackgroundMusic();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
+
